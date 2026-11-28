@@ -206,6 +206,8 @@ html.loading .hero-in *,html.loading .portrait,html.loading .portrait *{animatio
 .meter{position:relative;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
 .meter::after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--ac),var(--am));transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 .skill.in .meter::after{transform:scaleX(1)}
+.gt{font-size:22px;margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.gt::after{content:"";flex:1;height:1px;background:var(--line)}
 .note{color:var(--mu);margin:0 0 30px;font-size:15px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
 .tools span{padding:6px 14px;border:1px solid var(--line);border-radius:20px;background:var(--surf);font-size:14px;color:var(--mu)}
@@ -358,7 +360,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){b.remove();doc
   <span class="eyebrow">Toolbox</span>
   <h2>Skills</h2>
 
-  <div class="skills" id="skillGrid"></div>
+  <div id="skillGrid"></div>
 
   <div class="tools" aria-label="Other tools">
     <span>SPSS</span><span>Microsoft Office</span><span>Excel Pivot Tables</span><span>PowerShell Regex</span>
@@ -428,16 +430,24 @@ const P=[
 /* Skill logos come from the open-source Devicon set (devicon.dev), loaded from a CDN. */
 const DEV='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
 const S=[
- {n:'Python',s:'ML · DL · AI',l:88,i:'python/python-original.svg'},
- {n:'C++',s:'DSA · Core',l:80,i:'cplusplus/cplusplus-original.svg'},
- {n:'C#',s:'Desktop apps',l:78,i:'csharp/csharp-original.svg'},
- {n:'Java',s:'OOP projects',l:75,i:'java/java-original.svg'},
- {n:'SQL',s:'Databases',l:75,i:'mysql/mysql-original.svg'},
- {n:'LaTeX',s:'Research writing',l:78,i:'latex/latex-original.svg'},
- {n:'OpenGLUT',s:'OpenGL · Graphics',l:65,i:'opengl/opengl-original.svg'},
- {n:'PowerShell',s:'Regex · scripting',l:65,i:'powershell/powershell-original.svg'},
- {n:'GitHub',s:'Version control',l:70,i:'github/github-original.svg'}
+ /* g = group: Languages | Frontend | Backend | Databases | Tools. Empty groups stay hidden. */
+ {g:'Languages',n:'Python',s:'ML · DL · AI',l:88,i:'python/python-original.svg'},
+ {g:'Languages',n:'C++',s:'DSA · Core',l:80,i:'cplusplus/cplusplus-original.svg'},
+ {g:'Languages',n:'C#',s:'Desktop apps',l:78,i:'csharp/csharp-original.svg'},
+ {g:'Languages',n:'Java',s:'OOP projects',l:75,i:'java/java-original.svg'},
+ {g:'Languages',n:'PowerShell',s:'Regex · scripting',l:65,i:'powershell/powershell-original.svg'},
+ {g:'Frontend',n:'HTML',s:'Web pages',l:82,i:'html5/html5-original.svg'},
+ {g:'Frontend',n:'CSS',s:'Styling',l:78,i:'css3/css3-original.svg'},
+ {g:'Frontend',n:'JavaScript',s:'Interactivity',l:72,i:'javascript/javascript-original.svg'},
+ {g:'Frontend',n:'PHP',s:'Server pages',l:65,i:'php/php-original.svg'},
+ {g:'Databases',n:'SQL',s:'Databases',l:75,i:'mysql/mysql-original.svg'},
+ {g:'Tools',n:'Git',s:'Version control',l:72,i:'git/git-original.svg'},
+ {g:'Tools',n:'GitHub',s:'Collaboration',l:70,i:'github/github-original.svg'},
+ {g:'Tools',n:'LaTeX',s:'Research writing',l:78,i:'latex/latex-original.svg'},
+ {g:'Tools',n:'Figma',s:'UI design',l:70,i:'figma/figma-original.svg'},
+ {g:'Tools',n:'OpenGLUT',s:'OpenGL · Graphics',l:65,i:'opengl/opengl-original.svg'}
 ];
+const GROUPS=['Languages','Frontend','Backend','Databases','Tools'];
 
 /* ---------- research list ---------- */
 let cur='All';
@@ -454,11 +464,17 @@ draw();
 
 /* ---------- skills grid with logos ---------- */
 const grid=document.getElementById('skillGrid');
-S.forEach((k,idx)=>{
- const d=document.createElement('div');d.className='skill rv';d.style.setProperty('--d',(idx%4)*.08+'s');
- d.innerHTML=`<div class="logo"><img src="${DEV+k.i}" alt="${k.n} logo" loading="lazy" width="40" height="40"><span>${k.n.slice(0,2)}</span></div><b>${k.n}</b><small>${k.s}</small><div class="meter" style="--w:${k.l}%;--d:${idx*.06}s"></div>`;
- d.querySelector('img').addEventListener('error',e=>e.target.parentNode.classList.add('fallback'));
- grid.appendChild(d);
+GROUPS.forEach(g=>{
+ const items=S.filter(k=>k.g===g);if(!items.length)return;
+ const wrap=document.createElement('div');wrap.innerHTML=`<h3 class="gt">${g}</h3>`;
+ const row=document.createElement('div');row.className='skills';
+ items.forEach((k,idx)=>{
+  const d=document.createElement('div');d.className='skill rv';d.style.setProperty('--d',(idx%4)*.08+'s');
+  d.innerHTML=`<div class="logo"><img src="${DEV+k.i}" alt="${k.n} logo" loading="lazy" width="40" height="40"><span>${k.n.slice(0,2)}</span></div><b>${k.n}</b><small>${k.s}</small><div class="meter" style="--w:${k.l}%;--d:${idx*.06}s"></div>`;
+  d.querySelector('img').addEventListener('error',e=>e.target.parentNode.classList.add('fallback'));
+  row.appendChild(d);
+ });
+ wrap.appendChild(row);grid.appendChild(wrap);
 });
 
 /* ---------- projects with tech stack ---------- */
