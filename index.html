@@ -181,6 +181,15 @@ html.loading .hero-in *,html.loading .portrait,html.loading .portrait *{animatio
 .card h3{font-size:19px;margin-bottom:6px}
 .card p{margin:0;color:var(--mu);font-size:15px}
 
+/* ---------- project cards ---------- */
+#projGrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.proj{display:flex;flex-direction:column}
+.proj p{margin-bottom:16px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.stack span{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 5px;border:1px solid var(--line);border-radius:20px;background:var(--surf2);font-size:13px;color:var(--mu)}
+.stack span.nl{padding-left:12px}
+.stack img{width:20px;height:20px;padding:2px;border-radius:50%;background:#fff;display:block}
+
 /* ---------- skills with logos ---------- */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:34px}
 .skill{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:22px 14px 18px;text-align:center;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -342,13 +351,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){b.remove();doc
 <section id="projects">
   <span class="eyebrow">Things I've built</span>
   <h2>Projects</h2>
-  <div class="grid">
-    <div class="card"><span class="tag">Software Engineering Lab</span><h3>SAHAYATA</h3><p>A unified disaster and relief management system.</p></div>
-    <div class="card"><span class="tag">C# · OOP 2</span><h3>Car Rental System</h3><p>Desktop application built in C#.</p></div>
-    <div class="card"><span class="tag">Java · OOP 1</span><h3>Skin Care Shop</h3><p>Shop management application in Java.</p></div>
-    <div class="card"><span class="tag">Electrical Circuits Lab</span><h3>Automated Alarm System</h3><p>Circuit design project.</p></div>
-    <div class="card"><span class="tag">Electronic Devices Lab</span><h3>Low Battery Indicator</h3><p>Potentiometer-based battery level warning.</p></div>
-  </div>
+  <div class="grid" id="projGrid"></div>
 </section>
 
 <section id="skills">
@@ -390,7 +393,7 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){b.remove();doc
   <div class="grid">
     <div class="card"><h3>Alumni and Organizing Secretary</h3><p>Adamjee Eco Amica Club</p></div>
     <div class="card"><h3>Executive Member, Graphics and Communication</h3><p>AIUB Environment Club</p></div>
-     <div class="card"><h3>Student Volunteer, Graphics</h3><p>IEEE AIUB Student Branch</p></div>
+    <div class="card"><h3>Student Volunteer, Graphics</h3><p>IEEE AIUB Student Branch</p></div>
     <div class="card"><h3>Student Volunteer</h3><p>Office of Student Affairs, AIUB</p></div>
     <div class="card"><h3>Convocation Volunteer</h3><p>23rd Convocation, AIUB</p></div>
   </div>
@@ -456,6 +459,34 @@ S.forEach((k,idx)=>{
  d.innerHTML=`<div class="logo"><img src="${DEV+k.i}" alt="${k.n} logo" loading="lazy" width="40" height="40"><span>${k.n.slice(0,2)}</span></div><b>${k.n}</b><small>${k.s}</small><div class="meter" style="--w:${k.l}%;--d:${idx*.06}s"></div>`;
  d.querySelector('img').addEventListener('error',e=>e.target.parentNode.classList.add('fallback'));
  grid.appendChild(d);
+});
+
+/* ---------- projects with tech stack ---------- */
+const PR=[
+ {tag:'Software Engineering Lab',n:'SAHAYATA',
+  d:'A unified disaster and relief management platform that connects affected people, volunteers and relief organizations in one place. It helps coordinate aid requests, donations and resource distribution so help reaches the right people faster.',
+  t:[['Git','git/git-original.svg'],['GitHub','github/github-original.svg']]},
+ {tag:'OOP 2',n:'Car Rental System',
+  d:'A desktop application for managing a rental fleet, customer bookings, rental duration and billing. It applies core OOP principles such as inheritance, encapsulation and polymorphism to keep the code organized.',
+  t:[['C#','csharp/csharp-original.svg'],['SQL','mysql/mysql-original.svg']]},
+ {tag:'OOP 1',n:'Skin Care Shop',
+  d:'A shop management application for handling product listings, stock, customers and sales. It was my first full project built around Java classes, objects and file or data handling.',
+  t:[['Java','java/java-original.svg']]},
+ {tag:'Electrical Circuits Lab',n:'Automated Alarm System',
+  d:'A circuit that triggers an alarm automatically when a set condition is detected, with no manual input. It shows how basic components can be combined into a practical safety device.',
+  t:[['Circuit Design'],['Hardware']]},
+ {tag:'Electronic Devices Lab',n:'Low Battery Indicator',
+  d:'A potentiometer-based circuit that warns the user when battery voltage falls below a set threshold. The potentiometer lets the trigger level be adjusted.',
+  t:[['Circuit Design'],['Potentiometer']]}
+];
+const pg=document.getElementById('projGrid');
+PR.forEach(p=>{
+ const c=document.createElement('div');c.className='card proj';
+ c.innerHTML=`<span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.d}</p><div class="stack">${
+  p.t.map(([name,icon])=>icon
+   ?`<span><img src="${DEV+icon}" alt="" loading="lazy" onerror="this.remove()">${name}</span>`
+   :`<span class="nl">${name}</span>`).join('')}</div>`;
+ pg.appendChild(c);
 });
 
 /* ---------- theme toggle ---------- */
