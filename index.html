@@ -189,6 +189,8 @@ html.loading .hero-in *,html.loading .portrait,html.loading .portrait *{animatio
 .stack span{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 5px;border:1px solid var(--line);border-radius:20px;background:var(--surf2);font-size:13px;color:var(--mu)}
 .stack span.nl{padding-left:12px}
 .stack img{width:20px;height:20px;padding:2px;border-radius:50%;background:#fff;display:block}
+.repo{align-self:flex-start;margin-top:14px;font-size:14px;font-weight:500;text-decoration:none}
+.repo:hover{text-decoration:underline}
 
 /* ---------- skills with logos ---------- */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:34px}
@@ -480,38 +482,47 @@ GROUPS.forEach(g=>{
 });
 
 /* ---------- projects with tech stack ---------- */
+/* u = the project's GitHub link; a card without u shows no button */
+/* chip icon for hardware projects, which have no programming language */
+const CHIP='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1d63d6" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>');
 const PR=[
- {tag:'Software Engineering Lab',n:'SAHAYATA',
+ {tag:'Software Engineering Lab',n:'SAHAYATA',u:'https://github.com/EmonHasanSohel/SAHAYATA',
   d:'A unified disaster and relief management platform that connects affected people, volunteers and relief organizations in one place. It helps coordinate aid requests, donations and resource distribution so help reaches the right people faster.',
   t:[['Git','git/git-original.svg'],['GitHub','github/github-original.svg']]},
- {tag:'Computer Graphics',n:'Solar System',
+ {tag:'Computer Graphics',n:'Solar System',u:'https://github.com/MohtasinBari/Computer-Graphics/tree/main/Solar%20System%20Updated',
   d:'An animated 2D solar system with a burning Sun, planets that orbit and spin along visible paths, moving stars and a flying rocket. Keyboard and mouse controls let the user pause the scene, change its speed and interact with it.',
   t:[['C++','cplusplus/cplusplus-original.svg'],['OpenGLUT','opengl/opengl-original.svg']]},
- {tag:'OOP 2',n:'Car Rental System',
+ {tag:'OOP 2',n:'Car Rental System',u:'https://github.com/MohtasinBari/Rentalcar',
   d:'A desktop application for managing a rental fleet, customer bookings, rental duration and billing. It applies core OOP principles such as inheritance, encapsulation and polymorphism to keep the code organized.',
   t:[['C#','csharp/csharp-original.svg'],['SQL','mysql/mysql-original.svg']]},
- {tag:'OOP 1',n:'Skin Care Shop',
+ {tag:'OOP 1',n:'Skin Care Shop',u:'https://github.com/MohtasinBari/OOP1',
   d:'A shop management application for handling product listings, stock, customers and sales. It was my first full project built around Java classes, objects and file or data handling.',
+  t:[['Java','java/java-original.svg']]},
+ {tag:'OOP 1',n:'Air Ticket Booking',u:'https://github.com/MohtasinBari/OOP1',
+  d:'A Java application for booking flight tickets. Users can choose a route and travel date, enter passenger details and confirm or cancel a booking.',
+  t:[['Java','java/java-original.svg']]},
+ {tag:'OOP 1',n:'Railway Ticket Reservation',u:'https://github.com/MohtasinBari/OOP1',
+  d:'A Java application for reserving train tickets. Users can choose a journey, check seat availability, enter passenger details and book or cancel a reservation.',
   t:[['Java','java/java-original.svg']]},
  {tag:'Electrical Circuits Lab',n:'Automated Alarm System',
   d:'A circuit that triggers an alarm automatically when a set condition is detected, with no manual input. It shows how basic components can be combined into a practical safety device.',
-  t:[['Circuit Design'],['Hardware']]},
+  t:[['Circuit Design',CHIP],['Hardware',CHIP]]},
  {tag:'Electronic Devices Lab',n:'Low Battery Indicator',
   d:'A potentiometer-based circuit that warns the user when battery voltage falls below a set threshold. The potentiometer lets the trigger level be adjusted.',
-  t:[['Circuit Design'],['Potentiometer']]},
- {tag:'Web Technology',n:'To-Do List',
+  t:[['Circuit Design',CHIP],['Potentiometer',CHIP]]},
+ {tag:'Web Technology',n:'To-Do List',u:'https://github.com/MohtasinBari/WebProjects',
   d:'A simple task manager where you add tasks, click a task to cross it out, and delete tasks you no longer need. It checks for empty input and shows an error message.',
   t:[['HTML5','html5/html5-original.svg'],['CSS3','css3/css3-original.svg'],['JavaScript','javascript/javascript-original.svg']]},
- {tag:'Web Technology',n:'Calculator',
+ {tag:'Web Technology',n:'Calculator',u:'https://github.com/MohtasinBari/WebProjects',
   d:'A calculator that takes two numbers and an operation (add, subtract, multiply or divide). It validates the input and blocks division by zero.',
   t:[['HTML5','html5/html5-original.svg'],['CSS3','css3/css3-original.svg'],['JavaScript','javascript/javascript-original.svg']]},
- {tag:'Web Technology',n:'Digital Clock',
+ {tag:'Web Technology',n:'Digital Clock',u:'https://github.com/MohtasinBari/WebProjects',
   d:'A live digital clock that shows the current time and date and updates every second. A button switches between 12-hour and 24-hour formats.',
   t:[['HTML5','html5/html5-original.svg'],['CSS3','css3/css3-original.svg'],['JavaScript','javascript/javascript-original.svg']]},
- {tag:'Web Technology',n:'Quiz App',
+ {tag:'Web Technology',n:'Quiz App',u:'https://github.com/MohtasinBari/WebProjects',
   d:'A five-question web technology quiz with radio-button answers. It checks that every question is answered and shows the final score on submit.',
   t:[['HTML5','html5/html5-original.svg'],['CSS3','css3/css3-original.svg'],['JavaScript','javascript/javascript-original.svg']]},
- {tag:'Web Technology',n:'Password Generator',
+ {tag:'Web Technology',n:'Password Generator',u:'https://github.com/MohtasinBari/WebProjects',
   d:'A tool that creates random passwords of a chosen length, with options to include numbers and symbols, plus a button to copy the result.',
   t:[['HTML5','html5/html5-original.svg'],['CSS3','css3/css3-original.svg'],['JavaScript','javascript/javascript-original.svg']]}
 ];
@@ -520,8 +531,13 @@ PR.forEach(p=>{
  const c=document.createElement('div');c.className='card proj';
  c.innerHTML=`<span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.d}</p><div class="stack">${
   p.t.map(([name,icon])=>icon
-   ?`<span><img src="${DEV+icon}" alt="" loading="lazy" onerror="this.remove()">${name}</span>`
+   ?`<span><img src="${icon.startsWith('data:')?icon:DEV+icon}" alt="" loading="lazy" onerror="this.remove()">${name}</span>`
    :`<span class="nl">${name}</span>`).join('')}</div>`;
+ if(p.u){
+  const a=document.createElement('a');a.className='repo';a.href=p.u;a.target='_blank';a.rel='noopener';
+  a.textContent='View code on GitHub ↗';a.setAttribute('aria-label',`View the code for ${p.n} on GitHub`);
+  c.appendChild(a);
+ }
  pg.appendChild(c);
 });
 
