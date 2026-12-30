@@ -182,7 +182,7 @@ html.loading .hero-in *,html.loading .portrait,html.loading .portrait *{animatio
 .card p{margin:0;color:var(--mu);font-size:15px}
 
 /* ---------- project cards ---------- */
-#projGrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.projGrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .proj{display:flex;flex-direction:column}
 .proj p{margin-bottom:16px}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
@@ -356,7 +356,10 @@ setTimeout(function(){var b=document.getElementById('boot');if(b){b.remove();doc
 <section id="projects">
   <span class="eyebrow">Things I've built</span>
   <h2>Projects</h2>
-  <div class="grid" id="projGrid"></div>
+  <h3 class="gt">Computer Science Projects</h3>
+  <div class="grid projGrid" id="csGrid" style="margin-bottom:44px"></div>
+  <h3 class="gt">Electronics Projects</h3>
+  <div class="grid projGrid" id="eeGrid"></div>
 </section>
 
 <section id="skills">
@@ -444,6 +447,7 @@ const S=[
  {g:'Frontend',n:'CSS',s:'Styling',l:78,i:'css3/css3-original.svg'},
  {g:'Frontend',n:'JavaScript',s:'Interactivity',l:72,i:'javascript/javascript-original.svg'},
  {g:'Frontend',n:'PHP',s:'Server pages',l:65,i:'php/php-original.svg'},
+ {g:'Backend',n:'Apache',s:'Web server',l:65,i:'apache/apache-original.svg'},
  {g:'Databases',n:'SQL',s:'Databases',l:75,i:'mysql/mysql-original.svg'},
  {g:'Tools',n:'Git',s:'Version control',l:72,i:'git/git-original.svg'},
  {g:'Tools',n:'GitHub',s:'Collaboration',l:70,i:'github/github-original.svg'},
@@ -513,6 +517,9 @@ const PR=[
  {tag:'Digital Logic and Circuits Lab',n:'Combinational Logic-Based Power Allocation Controller',
   d:'A digital circuit that decides which loads receive power based on the current input conditions. It uses combinational logic gates to apply priority rules, so the more important loads are supplied first when available power is limited.',
   t:[['Circuit Design',CHIP],['Hardware',CHIP]]},
+ {tag:'Web Technology',n:'NovoCart',
+  d:'An online shopping web application where customers can browse products, add them to a cart and place orders. HTML, CSS3 and JavaScript power the interface, MySQL stores product, customer and order data, and the site is served through an Apache web server.',
+  t:[['HTML5','html5/html5-original.svg'],['CSS3','css3/css3-original.svg'],['JavaScript','javascript/javascript-original.svg'],['Apache','apache/apache-original.svg'],['MySQL','mysql/mysql-original.svg']]},
  {tag:'Web Technology',n:'To-Do List',u:'https://github.com/MohtasinBari/WebProjects',
   d:'A simple task manager where you add tasks, click a task to cross it out, and delete tasks you no longer need. It checks for empty input and shows an error message.',
   t:[['HTML5','html5/html5-original.svg'],['CSS3','css3/css3-original.svg'],['JavaScript','javascript/javascript-original.svg']]},
@@ -529,7 +536,9 @@ const PR=[
   d:'A tool that creates random passwords of a chosen length, with options to include numbers and symbols, plus a button to copy the result.',
   t:[['HTML5','html5/html5-original.svg'],['CSS3','css3/css3-original.svg'],['JavaScript','javascript/javascript-original.svg']]}
 ];
-const pg=document.getElementById('projGrid');
+/* these course tags go in the Electronics group; everything else is Computer Science */
+const EE=['Electrical Circuits Lab','Electronic Devices Lab','Digital Logic and Circuits Lab'];
+const csGrid=document.getElementById('csGrid'),eeGrid=document.getElementById('eeGrid');
 PR.forEach(p=>{
  const c=document.createElement('div');c.className='card proj';
  c.innerHTML=`<span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.d}</p><div class="stack">${
@@ -541,7 +550,7 @@ PR.forEach(p=>{
   a.textContent='View code on GitHub ↗';a.setAttribute('aria-label',`View the code for ${p.n} on GitHub`);
   c.appendChild(a);
  }
- pg.appendChild(c);
+ (EE.includes(p.tag)?eeGrid:csGrid).appendChild(c);
 });
 
 /* ---------- theme toggle ---------- */
